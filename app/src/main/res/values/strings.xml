@@ -79,7 +79,7 @@
     <string name="err_sport_required">Chọn môn</string>
     <string name="err_address_required">Nhập địa chỉ</string>
     <string name="err_price_invalid">Giá từ 1đ đến 10.000.000đ</string>
-    <string name="err_hours_invalid">Giờ đóng cửa phải sau giờ mở cửa ít nhất 1 tiếng</string>
+    <string name="err_hours_invalid">Giờ đóng cửa phải sau giờ mở cửa ít nhất 1 tiếng, trong khoảng 06:00 – 22:00</string>
     <string name="err_image_url_invalid">Đường dẫn ảnh phải bắt đầu bằng http:// hoặc https://</string>
 
     <!-- Quản lý sân -->
@@ -104,7 +104,7 @@
     <string name="my_courts_empty_title">Chưa có sân nào</string>
     <string name="my_courts_empty_body">Thêm sân đầu tiên để người chơi đặt được.</string>
     <string name="list_error_title">Không tải được dữ liệu</string>
-    <string name="seed_courts">Tạo dữ liệu mẫu (bản debug)</string>
+    <string name="seed_courts">Tạo dữ liệu mẫu</string>
     <string name="seed_courts_none">Đã có đủ 8 sân mẫu</string>
     <string name="court_gone_title">Sân không còn nhận đặt</string>
     <string name="court_gone_body">Chủ sân đã xóa sân này.</string>
@@ -120,6 +120,9 @@
     <string name="home_greeting">Xin chào, %1$s</string>
     <string name="home_greeting_anonymous">Xin chào!</string>
     <string name="home_question">Hôm nay bạn muốn chơi gì?</string>
+    <plurals name="home_court_count">
+        <item quantity="other">%d sân</item>
+    </plurals>
     <string name="home_search_hint">Tìm sân theo tên</string>
     <string name="home_empty_title">Chưa có sân nào</string>
     <string name="home_empty_body">Các sân sẽ hiện ở đây khi chủ sân đăng lên.</string>
@@ -159,8 +162,7 @@
     <string name="slot_legend_taken">Đã đặt</string>
     <string name="slot_legend_past">Đã qua</string>
     <string name="slot_legend_selected">Đang chọn</string>
-    <string name="slot_min_hint">Chọn ít nhất 1 tiếng (2 ô liền nhau)</string>
-    <string name="slot_not_contiguous">Chỉ chọn được các ô liền nhau</string>
+    <string name="slot_not_contiguous">Chỉ chọn được các khung giờ liền nhau</string>
     <string name="slot_selection_lost">Khung giờ bạn chọn vừa có người đặt</string>
     <string name="slot_selection_unavailable">Khung giờ bạn chọn không còn đặt được</string>
     <string name="slot_none_today">Hôm nay sân đã hết giờ mở cửa</string>
@@ -187,6 +189,7 @@
     <!-- Lịch của tôi (giai đoạn 3) -->
     <string name="bookings_tab_upcoming">Sắp tới</string>
     <string name="bookings_tab_past">Đã qua</string>
+    <string name="bookings_tab_count" translatable="false">%1$s (%2$d)</string>
     <string name="status_booked">Đã đặt</string>
     <string name="status_checked_in">Đã check-in</string>
     <string name="status_cancelled">Đã hủy</string>
@@ -203,7 +206,7 @@
     <string name="bookings_find_court">Tìm sân</string>
     <string name="bookings_empty_past_title">Chưa có lượt đặt đã qua</string>
     <string name="bookings_empty_past_body">Các lượt đã chơi, đã hủy sẽ hiện ở đây.</string>
-    <string name="seed_bookings">Tạo lịch sử đặt mẫu (bản debug)</string>
+    <string name="seed_bookings">Tạo lịch sử đặt mẫu</string>
     <plurals name="seed_bookings_created">
         <item quantity="other">Đã tạo %d lượt đặt mẫu</item>
     </plurals>
@@ -239,13 +242,33 @@
     <string name="checkin_success">Check-in thành công</string>
     <string name="checkin_invalid">Mã QR không phải của sân SportHub</string>
     <string name="checkin_wrong_court">Bạn đang ở sai sân. Lượt đặt của bạn ở %1$s</string>
-    <string name="checkin_too_early">Chưa đến giờ check-in. Bạn check-in được từ %1$s</string>
+    <string name="checkin_too_early">Chưa đến giờ, hệ thống mở check-in vào %1$s</string>
+    <!-- Giờ mở check-in: "05:00 hôm nay", "05:00 ngày mai", "05:00, Thứ Năm 31/12" -->
+    <string name="checkin_at_today">%1$s hôm nay</string>
+    <string name="checkin_at_tomorrow">%1$s ngày mai</string>
+    <string name="checkin_at_day">%1$s, %2$s %3$s</string>
     <string name="checkin_already">Bạn đã check-in lượt này rồi</string>
     <string name="checkin_none">Bạn không có lượt đặt nào ở sân này lúc này</string>
+    <string name="scan_enter_code">Nhập mã check-in</string>
+    <string name="checkin_code_title">Check-in bằng mã</string>
+    <string name="checkin_code_help">Mở lượt đặt trong Lịch của tôi, sao chép mã check-in rồi dán vào đây.</string>
+    <string name="checkin_code_hint">Mã check-in</string>
+    <string name="checkin_code_invalid">Mã gồm 6 ký tự, ví dụ K7Q-M2P</string>
+    <string name="action_paste">Dán</string>
+    <string name="checkin_wrong_code">Mã check-in không đúng. Kiểm tra lại mã trong Lịch của tôi.</string>
+    <string name="checkin_cancelled">Lượt đặt này đã hủy</string>
+    <string name="checkin_ended">Lượt đặt này đã hết giờ chơi</string>
     <string name="action_rescan">Quét lại</string>
     <string name="action_done">Xong</string>
     <string name="booking_check_in">Check-in</string>
-    <string name="cd_scan">Quét mã QR</string>
+    <string name="booking_checked_in_at">Check-in lúc</string>
+    <string name="checkin_code_label">Mã check-in</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="checkin_code_copied">Đã sao chép mã check-in</string>
+    <string name="checkin_code_note">Hệ thống mở check-in vào %1$s. Không quét được QR tại sân thì bấm Check-in, chọn Nhập mã check-in rồi dán mã này.</string>
+    <string name="checkin_code_note_open">Đã đến giờ check-in. Không quét được QR tại sân thì bấm Check-in, chọn Nhập mã check-in rồi dán mã này.</string>
+    <string name="booking_gone_title">Không tìm thấy lượt đặt</string>
+    <string name="booking_gone_body">Lượt đặt này không còn, hoặc không phải của bạn.</string>
 
     <!-- Giai đoạn 5 -->
     <string name="err_password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
@@ -271,6 +294,10 @@
     <string name="reminder_body">%1$s · %2$s. Nhớ quét mã QR tại sân để check-in.</string>
 
     <!-- Giai đoạn 5: tài khoản -->
+    <string name="account_stat_upcoming">Sắp tới</string>
+    <string name="account_stat_checked_in">Đã check-in</string>
+    <string name="account_stat_hours">Giờ đã chơi</string>
+    <string name="app_version" translatable="false">SportHub %1$s</string>
     <string name="account_edit_profile">Sửa thông tin</string>
     <string name="account_change_password">Đổi mật khẩu</string>
     <string name="account_language">Ngôn ngữ</string>
@@ -284,4 +311,127 @@
     <string name="action_save">Lưu</string>
     <string name="language_vi" translatable="false">Tiếng Việt</string>
     <string name="language_en" translatable="false">English</string>
+    <!-- Vai trò Admin: đăng ký chủ sân, màn trạng thái tài khoản -->
+    <string name="register_venue_section">Thông tin cụm sân</string>
+    <string name="register_venue_name">Tên cụm sân</string>
+    <string name="register_venue_address">Địa chỉ</string>
+    <string name="register_venue_phone">Số điện thoại cụm sân</string>
+    <string name="register_owner_note">Hồ sơ chủ sân cần Quản trị viên duyệt trước khi sử dụng.</string>
+    <string name="register_send_profile">Gửi hồ sơ</string>
+    <string name="err_venue_name_required">Nhập tên cụm sân</string>
+    <string name="err_venue_name_too_long">Tên cụm sân tối đa 80 ký tự</string>
+    <string name="err_venue_address_required">Nhập địa chỉ cụm sân</string>
+    <string name="err_venue_address_too_long">Địa chỉ tối đa 200 ký tự</string>
+    <string name="role_admin">Admin</string>
+    <string name="account_active_chip">Hoạt động</string>
+    <string name="account_locked_chip">Bị khoá</string>
+    <string name="owner_status_pending">Chờ duyệt</string>
+    <string name="owner_status_approved">Đã duyệt</string>
+    <string name="owner_status_rejected">Từ chối</string>
+    <string name="court_visible">Đang hiện</string>
+    <string name="court_hidden_admin">Admin đã ẩn</string>
+    <string name="court_hidden_system">Tạm ẩn</string>
+    <string name="status_locked_title">Tài khoản đã bị khoá</string>
+    <string name="status_locked_body_owner">Bạn không thể đăng nhập và các sân của bạn đang bị ẩn. Liên hệ Quản trị viên để biết thêm chi tiết.</string>
+    <string name="status_locked_body">Bạn không thể đặt sân hay check-in. Liên hệ Quản trị viên để biết thêm chi tiết.</string>
+    <string name="status_pending_title">Hồ sơ đang chờ duyệt</string>
+    <string name="status_pending_body">Quản trị viên sẽ xem xét hồ sơ của bạn. Màn hình tự cập nhật khi có kết quả.</string>
+    <string name="status_submitted_on">Gửi ngày %1$s</string>
+    <string name="status_rejected_title">Hồ sơ bị từ chối</string>
+    <string name="status_rejected_body">Sửa lại thông tin theo lý do bên dưới rồi gửi lại.</string>
+    <string name="status_resubmit">Sửa và gửi lại</string>
+    <string name="status_resubmit_send">Gửi lại hồ sơ</string>
+    <string name="status_resubmitted">Đã gửi lại hồ sơ, đang chờ duyệt</string>
+    <string name="reject_reason_line">Lý do: %1$s</string>
+    <!-- Vai trò Admin: thanh tab, Tổng quan -->
+    <string name="nav_admin_overview">Tổng quan</string>
+    <string name="nav_admin_approvals">Duyệt</string>
+    <string name="nav_admin_users">Người dùng</string>
+    <string name="admin_greeting">Xin chào,</string>
+    <string name="admin_title">Quản trị viên</string>
+    <string name="admin_stat_users">Người dùng</string>
+    <string name="admin_stat_pending">Chủ sân chờ duyệt</string>
+    <string name="admin_stat_courts">Sân đang hiện</string>
+    <string name="admin_stat_today">Lượt đặt hôm nay</string>
+    <string name="admin_revenue_7d">Doanh thu 7 ngày</string>
+    <string name="admin_recent_activity">Hoạt động gần đây</string>
+    <string name="admin_activity_empty">Chưa có hoạt động nào.</string>
+    <!-- Admin: Duyệt chủ sân, Người dùng -->
+    <string name="admin_approvals_title">Duyệt chủ sân</string>
+    <string name="admin_filter_pending_count">Chờ duyệt (%1$d)</string>
+    <string name="admin_approvals_empty_title">Không có hồ sơ nào ở mục này</string>
+    <string name="admin_approvals_empty_pending">Hồ sơ chủ sân mới đăng ký sẽ hiện ở đây.</string>
+    <string name="admin_users_title">Người dùng</string>
+    <string name="admin_users_search_hint">Tìm theo tên hoặc email</string>
+    <string name="admin_filter_all">Tất cả</string>
+    <string name="admin_users_empty_title">Không tìm thấy người dùng</string>
+    <string name="admin_users_empty_body">Thử từ khoá khác hoặc bỏ bộ lọc.</string>
+    <string name="admin_contact_line">%1$s · %2$s</string>
+    <string name="admin_address_line">%1$s · Gửi %2$s</string>
+    <string name="admin_open_user">Mở chi tiết %1$s</string>
+    <!-- Admin: Chi tiết người dùng -->
+    <string name="admin_user_detail_title">Chi tiết người dùng</string>
+    <string name="admin_joined">Ngày tham gia</string>
+    <string name="admin_booking_count">Lượt đặt sân</string>
+    <string name="admin_owner_profile">Hồ sơ chủ sân</string>
+    <string name="admin_owner_courts">Sân của chủ sân (%1$d)</string>
+    <string name="admin_courts_locked_hint">Sân đang tạm ẩn vì tài khoản bị khoá hoặc chưa được duyệt.</string>
+    <string name="admin_courts_empty">Chủ sân chưa có sân nào.</string>
+    <string name="admin_court_switch">Hiện sân %1$s</string>
+    <string name="admin_user_gone">Không tìm thấy tài khoản này.</string>
+    <string name="admin_action_approve">Duyệt</string>
+    <string name="admin_action_reapprove">Duyệt lại</string>
+    <string name="admin_action_reject">Từ chối</string>
+    <string name="admin_action_revoke">Thu hồi duyệt</string>
+    <string name="admin_action_revoke_short">Thu hồi</string>
+    <string name="admin_action_lock">Khoá tài khoản</string>
+    <string name="admin_action_lock_short">Khoá</string>
+    <string name="admin_action_unlock">Mở khoá tài khoản</string>
+    <string name="admin_action_unlock_short">Mở khoá</string>
+    <!-- Admin: xác nhận thao tác -->
+    <string name="admin_reason_hint">Lý do (bắt buộc)</string>
+    <string name="admin_reason_required">Nhập lý do để chủ sân biết cần sửa gì</string>
+    <string name="admin_confirm_approve_title">Duyệt hồ sơ chủ sân?</string>
+    <string name="admin_confirm_approve_body">%1$s sẽ vào được giao diện chủ sân và tạo sân ngay. Sân đang tạm ẩn sẽ hiện lại.</string>
+    <string name="admin_confirm_reject_title">Từ chối hồ sơ?</string>
+    <string name="admin_confirm_reject_body">%1$s sẽ thấy lý do và có thể sửa rồi gửi lại.</string>
+    <string name="admin_confirm_revoke_title">Thu hồi duyệt?</string>
+    <string name="admin_confirm_revoke_body">%1$s sẽ không quản lý sân được nữa. Mọi sân đang hiện sẽ bị ẩn cho tới khi được duyệt lại.</string>
+    <string name="admin_confirm_lock_title">Khoá tài khoản?</string>
+    <string name="admin_confirm_lock_body">%1$s sẽ không đăng nhập, đặt sân hay check-in được nữa.</string>
+    <string name="admin_confirm_lock_body_owner">%1$s sẽ không đăng nhập được. Mọi sân đang hiện sẽ bị ẩn.</string>
+    <string name="admin_confirm_unlock_title">Mở khoá tài khoản?</string>
+    <string name="admin_confirm_unlock_body">%1$s sẽ dùng lại được app.</string>
+    <string name="admin_confirm_unlock_body_owner">%1$s sẽ dùng lại được app. Sân tạm ẩn hiện lại nếu hồ sơ đã duyệt; sân Admin đã ẩn vẫn giữ ẩn.</string>
+    <string name="admin_done_approved">Đã duyệt hồ sơ</string>
+    <string name="admin_done_rejected">Đã từ chối hồ sơ</string>
+    <string name="admin_done_revoked">Đã thu hồi duyệt</string>
+    <string name="admin_done_locked">Đã khoá tài khoản</string>
+    <string name="admin_done_unlocked">Đã mở khoá tài khoản</string>
+    <string name="admin_done_court_shown">Đã hiện sân</string>
+    <string name="admin_done_court_hidden">Đã ẩn sân</string>
+    <string name="admin_err_not_allowed">Thao tác không còn hợp lệ, trạng thái vừa thay đổi</string>
+    <!-- Admin: Hoạt động gần đây -->
+    <string name="activity_player_registered">%1$s tạo tài khoản người chơi</string>
+    <string name="activity_owner_submitted">%1$s gửi hồ sơ chủ sân</string>
+    <string name="activity_owner_resubmitted">%1$s gửi lại hồ sơ chủ sân</string>
+    <string name="activity_owner_approved">Đã duyệt %1$s</string>
+    <string name="activity_owner_rejected">Đã từ chối %1$s</string>
+    <string name="activity_owner_revoked">Đã thu hồi duyệt %1$s</string>
+    <string name="activity_user_locked">Đã khoá %1$s</string>
+    <string name="activity_user_unlocked">Đã mở khoá %1$s</string>
+    <string name="activity_court_hidden">Đã ẩn sân %1$s</string>
+    <string name="activity_court_shown">Đã hiện lại sân %1$s</string>
+    <string name="activity_court_created">Sân mới: %1$s</string>
+    <string name="activity_booking_created">%1$s đặt sân</string>
+    <string name="activity_just_now">Vừa xong</string>
+    <string name="activity_minutes_ago">%1$d phút trước</string>
+    <string name="activity_yesterday_at">Hôm qua, %1$s</string>
+    <!-- Admin: xác nhận ẩn / hiện sân -->
+    <string name="admin_confirm_hide_court_title">Ẩn sân này?</string>
+    <string name="admin_confirm_hide_court_body">%1$s sẽ không còn hiện với người chơi. Sân giữ ẩn cho tới khi Admin bật lại, kể cả khi duyệt lại hay mở khoá.</string>
+    <string name="admin_confirm_show_court_title">Hiện lại sân?</string>
+    <string name="admin_confirm_show_court_body">%1$s sẽ hiện lại với người chơi và đặt được ngay.</string>
+    <string name="admin_action_hide_court">Ẩn sân</string>
+    <string name="admin_action_show_court">Hiện sân</string>
 </resources>
